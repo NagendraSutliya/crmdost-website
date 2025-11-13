@@ -1,0 +1,30 @@
+# This is a sample Bitbucket Pipelines configuration file
+# Use a YAML file format
+# Check our guides at https://confluence.atlassian.com/x/VYk8Lw for more examples.
+# Only use spaces to indent your .yml configuration.
+# -----
+# You can specify a custom docker image from Docker Hub as your build environment.
+image: node:14.17.0
+
+pipelines:
+  default:
+    - step:
+        name: Install Dependencies
+        caches:
+          - node
+        script:
+          - npm install
+
+    - step:
+        name: Build and Test
+        caches:
+          - node
+        script:
+          - npm run build
+
+    - step:
+        name: Deploy
+        deployment: staging
+        trigger: manual
+        script:
+          - git push https://heroku:$HEROKU_API_KEY@git.heroku.com/$HEROKU_APP_NAME.git HEAD
